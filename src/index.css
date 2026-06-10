@@ -1,0 +1,354 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- PDF Print --- */
+@page { size: A4; margin: 0; }
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* --- A4 Pages Container --- */
+.a4-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  width: 100%;
+}
+
+.a4-page {
+  width: 794px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  border-radius: 2px;
+}
+
+/* --- Resume Preview Card --- */
+.resume-card {
+  width: 794px;
+  background-color: #fff;
+  margin: 0 auto;
+  padding: 28px 24px;
+  color: #1e293b;
+  border-radius: 2px;
+  /* font-family, font-size, line-height set via inline style for user customization */
+}
+
+.resume-card .resume-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.resume-card .resume-photo {
+  width: 56px;
+  height: 72px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.resume-card .resume-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: 56px;
+  max-height: 72px;
+}
+
+.resume-card .resume-header-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.resume-card .resume-name {
+  font-size: 1.54em;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  margin-bottom: 2px;
+}
+
+.resume-card .resume-contact {
+  font-size: 0.77em;
+  color: #64748b;
+}
+
+.resume-card .section-title {
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--theme-color, #1e40af);
+  border-bottom: 1.5px solid var(--theme-color, #1e40af);
+  padding-bottom: 3px;
+  margin: var(--spacing-section-top, 16px) 0 var(--spacing-section-bottom, 8px);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.resume-card .item-block {
+  margin-bottom: var(--spacing-item, 10px);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.resume-card .item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.resume-card .item-title {
+  font-size: 0.92em;
+  font-weight: 600;
+}
+
+.resume-card .item-subtitle {
+  font-size: 0.85em;
+  color: #475569;
+}
+
+.resume-card .item-date {
+  font-size: 0.77em;
+  color: #94a3b8;
+  white-space: nowrap;
+}
+
+.resume-card .item-desc {
+  margin-top: var(--spacing-desc-top, 2px);
+  font-size: 0.77em;
+  color: #475569;
+}
+
+.resume-card .item-details {
+  padding-left: 16px;
+  margin: var(--spacing-details-top, 3px) 0 0;
+  list-style: disc;
+  font-size: 0.77em;
+}
+
+.resume-card .item-details li {
+  margin-bottom: var(--spacing-details-li, 1px);
+}
+
+.resume-card .skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.resume-card .skill-tag {
+  background: var(--theme-color-light, #e2e8f0);
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.77em;
+}
+
+.resume-card .empty-state {
+  text-align: center;
+  color: #94a3b8;
+  padding: 40px 0;
+  font-size: 0.92em;
+}
+
+.resume-card .resume-link {
+  color: var(--theme-color, #2563eb);
+  text-decoration: underline;
+}
+
+/* --- Resume Background Presets --- */
+.resume-card.bg-preset-grid {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.resume-card.bg-preset-dots {
+  background-color: #fff;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.resume-card.bg-preset-lines {
+  background-color: #fff;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+  background-size: 100% 28px;
+}
+
+.resume-card.bg-preset-checker {
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(0, 0, 0, 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.04) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+/* --- Page break control for PDF print --- */
+@media print {
+  .force-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+}
+
+/* --- Header Layout Variants --- */
+.resume-card .resume-header--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.resume-card .resume-header--right {
+  flex-direction: row-reverse;
+}
+
+.resume-card .resume-photo--center {
+  width: 64px;
+  height: 82px;
+}
+
+.resume-card .resume-photo--center img {
+  max-width: 64px;
+  max-height: 82px;
+}
+
+.resume-card .resume-photo--large {
+  width: 80px;
+  height: 104px;
+}
+
+.resume-card .resume-photo--large img {
+  max-width: 80px;
+  max-height: 104px;
+}
+
+.resume-card .resume-header--clear {
+  margin-bottom: 14px;
+}
+
+.resume-card .contact-dot-sep {
+  color: var(--theme-color, #94a3b8);
+}
+
+.resume-card .contact-icon {
+  font-size: 0.85em;
+  opacity: 0.7;
+}
+
+/* --- Module Style: Stereoscopic (card shadow) --- */
+.module-style-stereoscopic .item-block {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: var(--spacing-block-pad, 10px) var(--spacing-block-pad-h, 12px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Module Style: Table (grid lines) --- */
+.module-style-table .section-title {
+  border-bottom: 2px solid #334155;
+  background: #f8fafc;
+  padding: 6px 8px;
+  margin-bottom: 0;
+}
+
+.module-style-table .item-block {
+  border-bottom: 1px solid #e2e8f0;
+  padding: var(--spacing-block-pad, 8px) var(--spacing-block-pad, 8px);
+  margin-bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+}
+
+.module-style-table .item-block:last-child {
+  border-bottom: none;
+}
+
+.module-style-table .item-header {
+  grid-column: 1 / -1;
+  border-bottom: 1px dotted #e2e8f0;
+  padding-bottom: 4px;
+}
+
+.module-style-table .item-title {
+  color: #1e293b;
+}
+
+.module-style-table .item-date {
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* --- Module Style: Avant-garde (asymmetric) --- */
+.module-style-avant-garde .section-title {
+  border-bottom: none;
+  border-left: 3px solid var(--theme-color, #1e40af);
+  padding: 0 0 0 10px;
+  margin-bottom: var(--spacing-section-bottom, 8px);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.module-style-avant-garde .item-block {
+  padding-left: 12px;
+  border-left: 1px solid #e2e8f0;
+  margin-bottom: calc(var(--spacing-item, 10px) + 2px);
+  position: relative;
+}
+
+.module-style-avant-garde .item-block::before {
+  content: '';
+  position: absolute;
+  left: -3.5px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  background: var(--theme-color, #1e40af);
+  border-radius: 50%;
+}
+
+.module-style-avant-garde .item-date {
+  font-size: 0.72em;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.module-style-avant-garde .item-header {
+  flex-direction: column;
+}
+
+.module-style-avant-garde .item-header > div:first-child {
+  order: 1;
+}
+
+.module-style-avant-garde .item-date {
+  order: 0;
+  margin-bottom: 2px;
+}
+
+/* --- Module Style: Flat (default, typography only) --- */
+.module-style-flat .item-block {
+  /* Default styling — no extra decoration */
+}
+
+/* --- Drag states --- */
+.dragging {
+  opacity: 0.5;
+}
+
+.drag-over {
+  background-color: #dbeafe !important;
+  border-color: #3b82f6 !important;
+}
